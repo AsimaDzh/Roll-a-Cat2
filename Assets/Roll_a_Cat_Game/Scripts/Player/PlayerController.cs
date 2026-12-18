@@ -3,10 +3,30 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private float _speed = 5f;
+    private Rigidbody _rb;
+    private float _movementX;
+    private float _movementY;
+
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody>();
+    }
 
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        Vector2 _movementInput = context.ReadValue<Vector2>();
 
+        _movementX = _movementInput.x;
+        _movementY = _movementInput.y;
+    }
+
+
+    private void FixedUpdate()
+    {
+        Vector3 _movement = new Vector3(_movementX, 0, _movementY).normalized;
+        _rb.AddForce(_movement * _speed);
     }
 }
