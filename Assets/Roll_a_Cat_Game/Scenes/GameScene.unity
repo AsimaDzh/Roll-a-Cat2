@@ -162,9 +162,9 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: 5086472176805184061, guid: 9f37fd540068edf4ba428b81adf2b7b0, type: 3}
-        Gain: 1
+        Gain: 7
         CancelDeltaTime: 0
-      InputValue: 0
+      InputValue: 1
       Driver:
         AccelTime: 0
         DecelTime: 0
@@ -173,9 +173,9 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: 5086472176805184061, guid: 9f37fd540068edf4ba428b81adf2b7b0, type: 3}
-        Gain: 1
+        Gain: 7
         CancelDeltaTime: 0
-      InputValue: 0
+      InputValue: 1
       Driver:
         AccelTime: 0
         DecelTime: 0
@@ -265,11 +265,11 @@ MonoBehaviour:
       Height: 5
     Center:
       Radius: 4
-      Height: 2.25
+      Height: 3
     Bottom:
-      Radius: 2.5
+      Radius: 3.5
       Height: 0.1
-    SplineCurvature: 0.5
+    SplineCurvature: 1
   RecenteringTarget: 2
   HorizontalAxis:
     Value: 0
@@ -352,8 +352,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4558578}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25339964, y: 0.0035465471, z: -0.0009290218, w: 0.9673548}
-  m_LocalPosition: {x: -0.029329322, y: 3.25, z: -3.9998925}
+  m_LocalRotation: {x: 0.31622776, y: 0, z: 0, w: 0.9486833}
+  m_LocalPosition: {x: 0, y: 4, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -446,8 +446,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25339967, y: 0.0035465301, z: -0.0009290175, w: 0.9673548}
-  m_LocalPosition: {x: -0.029329324, y: 3.25, z: -3.9998925}
+  m_LocalRotation: {x: 0.31622773, y: -4.8094438e-11, z: 1.6031478e-11, w: 0.9486833}
+  m_LocalPosition: {x: 0, y: 4, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
