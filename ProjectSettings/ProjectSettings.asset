@@ -925,10 +925,10 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  cloudProjectId: fe37f660-7e44-4f57-8369-85ce7aebd932
+  cloudProjectId: 64a61537-f081-4937-9e9c-f4d7841d1e95
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Roll a Cat
+  projectName: Roll-a-Cat
   organizationId: asimalolkekcheburek
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
