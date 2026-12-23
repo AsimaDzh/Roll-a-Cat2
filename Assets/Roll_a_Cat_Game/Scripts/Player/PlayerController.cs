@@ -36,8 +36,10 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag(_pickupTag))
         {
-            //PickupsData pickupData = other.GetComponent<Pickup>().pickupData;
-            //GameManager.Instance.CollectPickup(pickupData);
+            PickupsData.PickupType _pickupType = other.GetComponent<PickupsData>().pickupType;
+            TaskManager _taskManager = FindAnyObjectByType<TaskManager>();
+            
+            _taskManager.CollectPickup(_pickupType);
             Destroy(other.gameObject);
         }
     }
