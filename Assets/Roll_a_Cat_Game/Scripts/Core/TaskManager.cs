@@ -8,6 +8,7 @@ public class TaskManager : MonoBehaviour
 
     [SerializeField] private PickupsData.PickupType[] _taskPickupType;
     [SerializeField] private int[] _taskPickupCount;
+    [SerializeField] private int[] _collectedPickupCount;
     private bool allCollected = false;
 
 
@@ -17,28 +18,28 @@ public class TaskManager : MonoBehaviour
         {
             if (_taskPickupType[i] == pickupType)
             {
-                _taskPickupCount[i]++;
+                _collectedPickupCount[i]++;
+                Debug.Log($"Collected pickup of type: {pickupType}. Total collected: {_collectedPickupCount[i]}");
                 break;
             }
         }
-        allCollected = true;
     }
 
 
     private void Update()
     {
-        for (int i = 0; i < _taskPickupCount.Length; i++)
-        {
-            if (_taskPickupCount[i] <= 0)
-            {
-                allCollected = false;
-                break;
-            }
-        }
-        if (allCollected)
-        {
-            // Send to other level
-            Debug.Log("All pickups collected!");
-        }
+        //for (int i = 0; i < _taskPickupCount.Length; i++)
+        //{
+        //    if (_taskPickupCount[i] <= 0)
+        //    {
+        //        allCollected = false;
+        //        break;
+        //    }
+        //}
+        //if (_taskPickupCount == _collectedPickupCount)
+        //{
+        //    // Send to other level
+        //    Debug.Log("All pickups collected!");
+        //}
     }
 }
