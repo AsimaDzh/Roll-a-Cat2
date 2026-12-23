@@ -2186,7 +2186,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4068365084818673430, guid: 9e6aceaf80af68848bff67949112d192, type: 3}
       propertyPath: m_Name
-      value: Mermelade
+      value: Marmelade
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
