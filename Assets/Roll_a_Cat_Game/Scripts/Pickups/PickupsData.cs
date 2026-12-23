@@ -4,6 +4,7 @@ using UnityEngine;
 public class PickupsData : ScriptableObject
 {
     public PickupType pickupType;
+    public int scoreValue = 100;
 
     public enum PickupType
     {

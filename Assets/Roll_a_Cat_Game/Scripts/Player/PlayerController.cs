@@ -29,4 +29,8 @@ public class PlayerController : MonoBehaviour
         Vector3 _movement = new Vector3(_movementX, 0, _movementY).normalized;
         _rb.AddForce(_movement * _speed);
     }
+
+
+    // Collect pickups and send to TaskManager
+    // If collected pickups are not same type as task pickups, tell GameManager to decrease score
 }
