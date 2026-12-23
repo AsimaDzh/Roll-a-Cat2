@@ -1366,6 +1366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskManager
   _taskPickupType: 
+  _taskPickupCount: 
 --- !u!4 &1114068724
 Transform:
   m_ObjectHideFlags: 0

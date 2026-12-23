@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1252423310353765674}
   - component: {fileID: 8038318692173097498}
+  - component: {fileID: 5074595746720250067}
   m_Layer: 0
   m_Name: Marmelade
-  m_TagString: Untagged
+  m_TagString: Pickup
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -54,6 +55,19 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.35
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5074595746720250067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4068365084818673430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24cad0531745179499e09b55d9f915b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupsBase
+  _pickupData: {fileID: 11400000, guid: 67454c76cb10acb43b907217e8035cd4, type: 2}
 --- !u!1 &7143341111855005935
 GameObject:
   m_ObjectHideFlags: 0

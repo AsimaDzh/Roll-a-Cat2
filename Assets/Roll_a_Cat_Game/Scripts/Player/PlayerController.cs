@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody _rb;
     private float _movementX;
     private float _movementY;
+    private string _pickupTag = "Pickup";
 
 
     private void Awake()
@@ -30,6 +31,16 @@ public class PlayerController : MonoBehaviour
         _rb.AddForce(_movement * _speed);
     }
 
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag(_pickupTag))
+        {
+            //PickupsData pickupData = other.GetComponent<Pickup>().pickupData;
+            //GameManager.Instance.CollectPickup(pickupData);
+            Destroy(other.gameObject);
+        }
+    }
 
     // Collect pickups and send to TaskManager
     // If collected pickups are not same type as task pickups, tell GameManager to decrease score

@@ -100,9 +100,10 @@ GameObject:
   m_Component:
   - component: {fileID: 5106401666870314762}
   - component: {fileID: 7695089233347612693}
+  - component: {fileID: 4435211270244887582}
   m_Layer: 0
   m_Name: Marshmellow
-  m_TagString: Untagged
+  m_TagString: Pickup
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -144,3 +145,16 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.35
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4435211270244887582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6556493877585178066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24cad0531745179499e09b55d9f915b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupsBase
+  _pickupData: {fileID: 11400000, guid: ed0446e05564544479557a5b149bc817, type: 2}
