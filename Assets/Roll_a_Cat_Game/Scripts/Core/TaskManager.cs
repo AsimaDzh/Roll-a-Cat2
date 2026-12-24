@@ -12,6 +12,17 @@ public class TaskManager : MonoBehaviour
     private bool allCollected = false;
 
 
+    private void Start()
+    {
+        if (_taskPickupType.Length != _taskPickupCount.Length)
+            Debug.LogError("Pickup types and counts arrays must have the same length.");
+
+        _collectedPickupCount = new int[_taskPickupType.Length];
+        for (int i = 0; i < _collectedPickupCount.Length; i++)
+            _collectedPickupCount[i] = 0;
+    }
+
+
     public void CollectPickup(PickupsData.PickupType pickupType)
     {
         for (int i = 0; i < _taskPickupType.Length; i++)
@@ -28,18 +39,22 @@ public class TaskManager : MonoBehaviour
 
     private void Update()
     {
-        //for (int i = 0; i < _taskPickupCount.Length; i++)
-        //{
-        //    if (_taskPickupCount[i] <= 0)
-        //    {
-        //        allCollected = false;
-        //        break;
-        //    }
-        //}
-        //if (_taskPickupCount == _collectedPickupCount)
-        //{
-        //    // Send to other level
-        //    Debug.Log("All pickups collected!");
-        //}
+        if (!allCollected)
+        {
+            for (int i = 0; i < _taskPickupCount.Length; i++)
+            {
+                if (_collectedPickupCount[i] < _taskPickupCount[i])
+                {
+                    allCollected = false;
+                    break;
+                }
+                allCollected = true;
+            }
+
+            if (allCollected)
+            {
+                Debug.Log("All pickups collected!");
+            }
+        }
     }
 }
