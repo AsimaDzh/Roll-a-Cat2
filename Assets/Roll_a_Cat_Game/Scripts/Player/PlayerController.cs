@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    public int playerScore = 0;
+
     [SerializeField] private float _speed;
     private Rigidbody _rb;
     private float _movementX;
