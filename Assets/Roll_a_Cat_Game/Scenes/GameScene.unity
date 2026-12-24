@@ -162,7 +162,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: 5086472176805184061, guid: 9f37fd540068edf4ba428b81adf2b7b0, type: 3}
-        Gain: 0.07
+        Gain: -0.07
         CancelDeltaTime: 1
       InputValue: 1
       Driver:
@@ -2165,6 +2165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14bfb10a682ff814c8080dd6bb6fb33c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  playerScore: 0
   _speed: 10
 --- !u!114 &1868098370
 MonoBehaviour:
