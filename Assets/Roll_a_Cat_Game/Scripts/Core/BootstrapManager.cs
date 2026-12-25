@@ -28,7 +28,7 @@ public class BootstrapManager : MonoBehaviour
 
     private void CreateGameManager()
     {
-        GameManager existing = FindFirstObjectByType<GameManager>();
+        GameManager existing = FindAnyObjectByType<GameManager>();
         if (existing != null)
         {
             DontDestroyOnLoad(existing.gameObject);
@@ -43,7 +43,7 @@ public class BootstrapManager : MonoBehaviour
 
     private void CreateSceneLoader()
     {
-        SceneLoader existing = FindFirstObjectByType<SceneLoader>();
+        SceneLoader existing = FindAnyObjectByType<SceneLoader>();
         if (existing != null)
         {
             DontDestroyOnLoad(existing.gameObject);
@@ -58,7 +58,7 @@ public class BootstrapManager : MonoBehaviour
 
     private void CreateEventBus()
     {
-        EventBus existing = FindFirstObjectByType<EventBus>();
+        EventBus existing = FindAnyObjectByType<EventBus>();
         if (existing != null)
         {
             DontDestroyOnLoad(existing.gameObject);
@@ -73,7 +73,7 @@ public class BootstrapManager : MonoBehaviour
 
     private void CreateInputManager()
     {
-        InputManager existing = FindFirstObjectByType<InputManager>();
+        InputManager existing = FindAnyObjectByType<InputManager>();
         if (existing != null)
         {
             DontDestroyOnLoad(existing.gameObject);
