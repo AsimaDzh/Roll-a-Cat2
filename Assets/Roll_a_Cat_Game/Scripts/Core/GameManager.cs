@@ -16,12 +16,13 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        _player = FindAnyObjectByType<PlayerController>();
+        
     }
     
 
     public void IncreaseScore(int _scoreValue)
     {
+        _player = FindAnyObjectByType<PlayerController>();
         if (_player == null) return;
 
         _player.playerScore += _scoreValue;
@@ -31,6 +32,7 @@ public class GameManager : MonoBehaviour
 
     public void DecreaseScore(int _scoreValue)
     {
+        _player = FindAnyObjectByType<PlayerController>();
         if (_player == null) return;
 
         _player.playerScore -= _scoreValue;
