@@ -1,16 +1,33 @@
 using UnityEngine;
+using System;
 
 public class EventBus : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static EventBus Instance { get; private set; }
+    public event Action OnGamePaused;
+    public event Action OnGameResumed;
+
+
+    private void Awake()
     {
-        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(this.gameObject);
     }
 
-    // Update is called once per frame
-    void Update()
+
+    public void RaiseGamePaused()
     {
-        
+        OnGamePaused?.Invoke();
+    }
+
+
+    public void RaiseGameResumed()
+    {
+        OnGameResumed?.Invoke();
     }
 }
