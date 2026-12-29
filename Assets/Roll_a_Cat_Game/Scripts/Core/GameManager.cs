@@ -76,28 +76,4 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         EventBus.Instance.RaiseGameResumed();
     }
-
-
-    public void IncreaseScore(int _scoreValue)
-    {
-        if (CurrentState != GameState.Playing) return;
-
-        _player = FindAnyObjectByType<PlayerController>();
-        if (_player == null) return;
-
-        _player.playerScore += _scoreValue;
-        Debug.Log($"Score increased by {_scoreValue}. Total score: {_player.playerScore}");
-    }
-
-
-    public void DecreaseScore(int _scoreValue)
-    {
-        if (CurrentState != GameState.Playing) return;
-
-        _player = FindAnyObjectByType<PlayerController>();
-        if (_player == null) return;
-
-        _player.playerScore -= _scoreValue;
-        Debug.Log($"Score decreased by {_scoreValue}. Total score: {_player.playerScore}");
-    }
 }

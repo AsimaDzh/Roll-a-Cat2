@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class TaskManager : MonoBehaviour
 {
@@ -6,10 +7,25 @@ public class TaskManager : MonoBehaviour
     // Tracking the number of pickups collected for each type
     // Send to other level when all pickups are collected
 
+    public static TaskManager Instance { get; private set; }
+
     [SerializeField] private PickupsData.PickupType[] _taskPickupType;
     [SerializeField] private int[] _taskPickupCount;
     [SerializeField] private int[] _collectedPickupCount;
     private bool allCollected = false;
+    private PlayerController _player;
+
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(this.gameObject);
+    }
 
 
     private void Start()
@@ -56,5 +72,43 @@ public class TaskManager : MonoBehaviour
                 Debug.Log("All pickups collected!");
             }
         }
+    }
+
+
+    public void ChangeScore(PickupsData.PickupType pickupType, int scoreValue)
+    {
+        for (int i = 0; i < _taskPickupType.Length; i++)
+        {
+            if (_taskPickupType[i] == pickupType)
+            {
+                IncreaseScore(scoreValue);
+                break;
+            }
+            else
+            {
+                DecreaseScore(scoreValue);
+                break;
+            } 
+        }
+    }
+
+
+    private void IncreaseScore(int _scoreValue)
+    {
+        _player = FindAnyObjectByType<PlayerController>();
+        if (_player == null) return;
+
+        _player.playerScore += _scoreValue;
+        Debug.Log($"Score increased by {_scoreValue}. Total score: {_player.playerScore}");
+    }
+
+
+    private void DecreaseScore(int _scoreValue)
+    {
+        _player = FindAnyObjectByType<PlayerController>();
+        if (_player == null) return;
+
+        _player.playerScore -= _scoreValue;
+        Debug.Log($"Score decreased by {_scoreValue}. Total score: {_player.playerScore}");
     }
 }
