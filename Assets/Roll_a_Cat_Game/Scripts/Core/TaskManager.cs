@@ -70,6 +70,7 @@ public class TaskManager : MonoBehaviour
             if (allCollected)
             {
                 Debug.Log("All pickups collected!");
+                // button to go to next level
             }
         }
     }
@@ -77,19 +78,19 @@ public class TaskManager : MonoBehaviour
 
     public void ChangeScore(PickupsData.PickupType pickupType, int scoreValue)
     {
+        bool _isTaskPickup = false;
+
         for (int i = 0; i < _taskPickupType.Length; i++)
         {
             if (_taskPickupType[i] == pickupType)
             {
-                IncreaseScore(scoreValue);
+                _isTaskPickup = true;
                 break;
             }
-            else
-            {
-                DecreaseScore(scoreValue);
-                break;
-            } 
         }
+        
+        if (_isTaskPickup) IncreaseScore(scoreValue);
+        else DecreaseScore(scoreValue);
     }
 
 
