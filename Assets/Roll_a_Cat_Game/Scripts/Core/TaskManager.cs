@@ -14,7 +14,6 @@ public class TaskManager : MonoBehaviour
     [SerializeField] private int[] _taskPickupCount;
     [SerializeField] private int[] _collectedPickupCount;
     private bool allCollected = false;
-    private PlayerController _player;
 
 
     private void Awake()

@@ -3,15 +3,12 @@ using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class ScoreManager : MonoBehaviour
 {
-    private PlayerController _player;
+    private int _playerScore = 0;
 
 
     private void Start()
     {
         if (GameManager.Instance.CurrentState != GameState.Playing) return;
-        
-        _player = FindAnyObjectByType<PlayerController>();
-        if (_player == null) return;
     }
 
 
@@ -35,14 +32,14 @@ public class ScoreManager : MonoBehaviour
 
     private void IncreaseScore(int _scoreValue)
     {
-        _player.playerScore += _scoreValue;
-        Debug.Log($"Score increased by {_scoreValue}. Total score: {_player.playerScore}");
+        _playerScore += _scoreValue;
+        Debug.Log($"Score increased by {_scoreValue}. Total score: {_playerScore}");
     }
 
 
     private void DecreaseScore(int _scoreValue)
     {
-        _player.playerScore -= _scoreValue;
-        Debug.Log($"Score decreased by {_scoreValue}. Total score: {_player.playerScore}");
+        _playerScore -= _scoreValue;
+        Debug.Log($"Score decreased by {_scoreValue}. Total score: {_playerScore}");
     }
 }
