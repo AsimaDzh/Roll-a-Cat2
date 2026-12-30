@@ -9,7 +9,8 @@ public class TaskManager : MonoBehaviour
 
     public static TaskManager Instance { get; private set; }
 
-    [SerializeField] private PickupsData.PickupType[] _taskPickupType;
+    public PickupsData.PickupType[] _taskPickupType { get; private set; }
+
     [SerializeField] private int[] _taskPickupCount;
     [SerializeField] private int[] _collectedPickupCount;
     private bool allCollected = false;
@@ -73,43 +74,5 @@ public class TaskManager : MonoBehaviour
                 // button to go to next level
             }
         }
-    }
-
-
-    public void ChangeScore(PickupsData.PickupType pickupType, int scoreValue)
-    {
-        bool _isTaskPickup = false;
-
-        for (int i = 0; i < _taskPickupType.Length; i++)
-        {
-            if (_taskPickupType[i] == pickupType)
-            {
-                _isTaskPickup = true;
-                break;
-            }
-        }
-        
-        if (_isTaskPickup) IncreaseScore(scoreValue);
-        else DecreaseScore(scoreValue);
-    }
-
-
-    private void IncreaseScore(int _scoreValue)
-    {
-        _player = FindAnyObjectByType<PlayerController>();
-        if (_player == null) return;
-
-        _player.playerScore += _scoreValue;
-        Debug.Log($"Score increased by {_scoreValue}. Total score: {_player.playerScore}");
-    }
-
-
-    private void DecreaseScore(int _scoreValue)
-    {
-        _player = FindAnyObjectByType<PlayerController>();
-        if (_player == null) return;
-
-        _player.playerScore -= _scoreValue;
-        Debug.Log($"Score decreased by {_scoreValue}. Total score: {_player.playerScore}");
     }
 }
